@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confusion Button — Classroom Feedback System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles & Animations -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Shell -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <button type="button" data-nav-view="student" class="flex items-center gap-2.5 text-left group shrink-0">
+        <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm group-hover:scale-105 transition-transform">
+          <span class="grid grid-cols-3 gap-0.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+          </span>
+        </span>
+        <div>
+          <div class="text-sm font-extrabold tracking-tight text-slate-900 leading-tight">Confusion Button</div>
+          <div id="nav-active-subject" class="text-[11px] font-medium text-slate-500 leading-tight tabular-nums">CS101 · 35 live</div>
+        </div>
+      </button>
+
+      <!-- Desktop Primary View Switcher -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Primary sections">
+        <button type="button" data-nav-view="student" data-nav-style="desktop">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 17h.01" stroke-linecap="round"/>
+          </svg>
+          Student Interface
+        </button>
+
+        <button type="button" data-nav-view="teacher" data-nav-style="desktop">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" stroke-linecap="round"/><path d="m7 15 4-4 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Teacher Dashboard
+          <span id="nav-teacher-alert-dot" class="hidden h-2 w-2 rounded-full bg-rose-500 live-dot" title="High confusion threshold crossed"></span>
+        </button>
+
+        <button type="button" data-nav-view="portfolio" data-nav-style="desktop">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Project Portfolio
+        </button>
+      </nav>
+
+      <!-- Subtle Privacy / Mode Pill -->
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1 text-[11px] font-semibold text-slate-600">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          Local Sync Ready
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="app-root" class="flex-1 pb-20 md:pb-8"></main>
+
+  <!-- Footer -->
+  <footer class="hidden md:block border-t border-slate-200 bg-white/70 py-5 text-center text-xs text-slate-400">
+    Confusion Button · Design Thinking Classroom Feedback System · 100% Anonymous Student Inputs
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md flex items-center justify-around px-2 pt-1 pb-safe shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" aria-label="Mobile navigation">
+    <button type="button" data-nav-view="student" data-nav-style="mobile">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 17h.01" stroke-linecap="round"/>
+      </svg>
+      <span>Student</span>
+    </button>
+    <button type="button" data-nav-view="teacher" data-nav-style="mobile">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 3v18h18" stroke-linecap="round"/><path d="m7 15 4-4 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Dashboard</span>
+    </button>
+    <button type="button" data-nav-view="portfolio" data-nav-style="mobile">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Portfolio</span>
+    </button>
+  </nav>
+
+  <!-- Modal & Toast Roots -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="hidden pointer-events-none fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50"></div>
+
+  <!-- Application Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/diagrams.js"></script>
+  <script src="./js/views.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
